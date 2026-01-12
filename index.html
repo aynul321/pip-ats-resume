@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aynul Memon | Founder & Product Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 3D Canvas Background */
+        #canvas3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            transform: translateX(-50%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::before {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            perspective: 2000px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1400px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1.2s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translate3d(-100px, 0, -100px);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #10b981;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 2.2rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-company {
+            font-size: 1.8rem;
+            color: #3b82f6;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #a0a0a0;
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            color: #fff;
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(16, 185, 129, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #10b981;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(16, 185, 129, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Founder Card */
+        .founder-card-container {
+            position: relative;
+            animation: fadeInRight 1.2s ease-out;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translate3d(100px, 0, -100px);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .founder-card {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            height: 650px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .founder-card:hover {
+            transform: rotateY(-10deg) rotateX(10deg) translateZ(50px);
+        }
+
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2.5rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 30px 80px rgba(16, 185, 129, 0.3), 
+                        inset 0 0 60px rgba(16, 185, 129, 0.1);
+            transform-style: preserve-3d;
+        }
+
+        .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, transparent 70%);
+            animation: glow 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; transform: rotate(0deg); }
+            50% { opacity: 1; transform: rotate(180deg); }
+        }
+
+        .founder-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .founder-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .founder-card:hover .founder-image {
+            transform: scale(1.1);
+        }
+
+        .founder-badge {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5);
+        }
+
+        .card-details {
+            text-align: center;
+        }
+
+        .card-details h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            color: #10b981;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05));
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        .highlight {
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05));
+            backdrop-filter: blur(20px);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-15px) translateZ(30px);
+            box-shadow: 0 30px 80px rgba(16, 185, 129, 0.4);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .skill-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #10b981;
+            position: relative;
+        }
+
+        .skill-card p {
+            color: #a0a0a0;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), transparent);
+            border-radius: 0 0 0 100%;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 70px rgba(16, 185, 129, 0.4);
+        }
+
+        .cert-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .cert-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #10b981;
+        }
+
+        .cert-card p {
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05));
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .project-card:hover::after {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 40px 100px rgba(16, 185, 129, 0.5);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .project-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 5rem;
+            font-weight: 900;
+            opacity: 0.1;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .project-card p {
+            color: #a0a0a0;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #10b981;
+        }
+
+        /* VOKZO Spotlight */
+        .vokzo-spotlight {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 5rem;
+            border-radius: 40px;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 30px 80px rgba(16, 185, 129, 0.4);
+        }
+
+        .vokzo-spotlight h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #fff, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .vokzo-spotlight .tagline {
+            font-size: 1.8rem;
+            color: #10b981;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .vokzo-spotlight p {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .vokzo-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vokzo-feature {
+            background: rgba(16, 185, 129, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .vokzo-feature h4 {
+            color: #10b981;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Vision Section */
+        .vision-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .vision-quote {
+            font-size: 2rem;
+            line-height: 1.8;
+            color: #10b981;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 2rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05));
+            border-radius: 20px;
+            border-left: 4px solid #10b981;
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 30px 80px rgba(16, 185, 129, 0.3);
+            text-align: center;
+        }
+
+        .contact-email {
+            font-size: 2rem;
+            color: #10b981;
+            margin: 2rem 0;
+            font-weight: 700;
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-email:hover {
+            background: rgba(16, 185, 129, 0.2);
+            transform: scale(1.05);
+        }
+
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.4s;
+            margin: 0 auto;
+        }
+
+        .social-link:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        footer p {
+            color: #a0a0a0;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-highlight {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid, .skills-grid, .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .vokzo-spotlight {
+                padding: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Canvas Background -->
+    <canvas id="canvas3d"></canvas>
+
+    <div class="content">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">Aynul Memon</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#vokzo">VOKZO</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">🚀 FOUNDER & PRODUCT BUILDER</div>
+                    <h1 class="hero-title">Aynul Memon</h1>
+                    <div class="hero-subtitle">AI & Cloud Enthusiast</div>
+                    <div class="hero-company">Founder & Owner - VOKZO</div>
+                    <p class="hero-description">
+                        Tech-driven entrepreneur building AI-powered, scalable platforms that solve real-world problems. 
+                        Combining cloud computing, artificial intelligence, and full-stack development to create practical 
+                        products with exceptional UX and strong business value.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#vokzo" class="btn btn-primary">
+                            <span>Explore VOKZO</span>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <span>Get in Touch</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="founder-card-container">
+                    <div class="founder-card">
+                        <div class="card-wrapper">
+                            <div class="card-glow"></div>
+                            <div class="founder-image-wrapper">
+                                <img src="https://i.ibb.co/7d21HHtN/1000083533.jpg" alt="Aynul Memon" class="founder-image">
+                                <div class="founder-badge">Founder @ VOKZO</div>
+                            </div>
+                            <div class="card-details">
+                                <h3>Product Builder & Innovator</h3>
+                                <p style="color: #10b981;">📍 Building the Future</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="section-header">
+                <div class="section-tag">Who I Am</div>
+                <h2 class="section-title">About the Founder</h2>
+            </div>
+            <div class="about-content">
+                <p>
+                    I'm <span class="highlight">Aynul Memon</span>, a founder and product builder passionate about 
+                    creating <span class="highlight">AI-first digital products</span> that are practical, ethical, 
+                    and scalable. My mission is to empower users, startups, and communities through smart technology.
+                </p>
+                <p>
+                    With certifications from <span class="highlight">Oracle (AI & Cloud)</span> and advanced training 
+                    in <span class="highlight">AI & Data Science from IIT Indore</span>, I combine technical expertise 
+                    with entrepreneurial vision to build products that matter.
+                </p>
+                <p>
+                    I'm currently building <span class="highlight">VOKZO</span>, an on-demand services platform, while 
+                    also working on an AI-powered health assistant and an ed-tech platform. I'm also authoring a book 
+                    on Artificial Intelligence focused on practical understanding and real-world applications.
+                </p>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+            <div class="section-header">
+                <div class="section-tag">Credentials</div>
+                <h2 class="section-title">Certifications & Learning</h2>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <span class="cert-icon">☁️</span>
+                    <h3>Oracle Certified</h3>
+                    <p>AI & Cloud Computing - Specialized in cloud infrastructure and AI integration for scalable applications</p>
+                </div>
+                <div class="cert-card">
+                    <span class="cert-icon">🎓</span>
+                    <h3>AI & Data Science</h3>
+                    <p>Drishti CPS @ IIT Indore - Advanced training in artificial intelligence and data science methodologies</p>
+                </div>
+                <div class="cert-card">
+                    <span class="cert-icon">💻</span>
+                    <h3>Technical Foundation</h3>
+                    <p>Strong expertise in Coding, SQL, Data Handling, System Design, and Product Architecture</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Skills -->
+        <section id="skills">
+            <div class="section-header">
+                <div class="section-tag">Expertise</div>
+                <h2 class="section-title">Core Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="skill-icon">🤖</span>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Building and deploying AI solutions with focus on practical applications and real-world impact</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">☁️</span>
+                    <h3>Cloud Computing</h3>
+                    <p>Oracle Cloud specialist with AI-focused infrastructure design and scalable architecture</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🐍</span>
+                    <h3>Python & Full-Stack</h3>
+                    <p>Expert in Python development and full-stack web applications from frontend to backend</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🗄️</span>
+                    <h3>SQL & Database Design</h3>
+                    <p>Database architecture, optimization, and complex data management systems</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🏗️</span>
+                    <h3>Product Architecture</h3>
+                    <p>System design and startup engineering with focus on scalability and performance</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🎨</span>
+                    <h3>UI/UX Product Thinking</h3>
+                    <p>User-centric design approach combining aesthetics with functionality</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="section-header">
+                <div class="section-tag">Portfolio</div>
+                <h2 class="section-title">Projects & Products</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-number">01</div>
+                    <h3>🚀 VOKZO Platform</h3>
+                    <p>Flagship product: On-Demand Verified Services Platform with multi-service ecosystem, AI-driven workflows, and secure, scalable architecture.</p>
+                    <div class="project-tags">
+                        <span class="tag">AI-Powered</span>
+                        <span class="tag">Multi-Service</span>
+                        <span class="tag">Scalable</span>
+                        <span class="tag">User-Centric</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-number">02</div>
+                    <h3>🏥 VOKZO AI Doctor</h3>
+                    <p>AI-based health assistant providing preliminary medical guidance with focus on accessibility, safety, and intelligent decision support.</p>
+                    <div class="project-tags">
+                        <span class="tag">Healthcare AI</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">Safety-First</span>
+                        <span class="tag">Accessible</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-number">03</div>
+                    <h3>📚 Ed-Tech Platform</h3>
+                    <p>AI-assisted learning and skill development platform designed to revolutionize online education. (In Progress)</p>
+                    <div class="project-tags">
+                        <span class="tag">Education</span>
+                        <span class="tag">AI Learning</span>
+                        <span class="tag">Skill Development</span>
+                        <span class="tag">In Progress</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-number">04</div>
+                    <h3>🎵 Spotify Clone</h3>
+                    <p>Full-featured music streaming application clone with modern UI and complete functionality implementation.</p>
+                    <div class="project-tags">
+                        <span class="tag">Music Streaming</span>
+                        <span class="tag">Frontend</span>
+                        <span class="tag">UI/UX</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-number">05</div>
+                    <h3>🎬 Netflix Clone</h3>
+                    <p>OTT platform clone featuring modern UI/UX design and comprehensive content management system.</p>
+                    <div class="project-tags">
+                        <span class="tag">Streaming</span>
+                        <span class="tag">Full-Stack</span>
+                        <span class="tag">Responsive</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-number">06</div>
+                    <h3>✅ To-Do List App</h3>
+                    <p>Productivity application with clean logic, intuitive UX, and efficient task management capabilities.</p>
+                    <div class="project-tags">
+                        <span class="tag">Productivity</span>
+                        <span class="tag">Clean Code</span>
+                        <span class="tag">UX Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VOKZO Spotlight -->
+        <section id="vokzo">
+            <div class="section-header">
+                <div class="section-tag">Flagship Product</div>
+                <h2 class="section-title">VOKZO</h2>
+            </div>
+            <div class="vokzo-spotlight">
+                <h2>🚀 VOKZO</h2>
+                <div class="tagline">One App, All On-Demand Services</div>
+                <p>
+                    VOKZO is a revolutionary on-demand services platform that connects users with verified service 
+                    providers through a single, secure, and intelligent ecosystem. Built with AI at its core, 
+                    VOKZO streamlines service discovery, booking, and delivery.
+                </p>
+                <p>
+                    The platform combines advanced AI workflows, robust security measures, and exceptional user 
+                    experience to create a seamless service marketplace. From home services to professional consulting, 
+                    VOKZO handles it all.
+                </p>
+                <div class="vokzo-features">
+                    <div class="vokzo-feature">
+                        <h4>🤖 AI-Driven</h4>
+                        <p>Smart recommendations and automated workflows</p>
+                    </div>
+                    <div class="vokzo-feature">
+                        <h4>✅ Verified Providers</h4>
+                        <p>Thoroughly vetted and trusted service professionals</p>
+                    </div>
+                    <div class="vokzo-feature">
+                        <h4>🔒 Secure Platform</h4>
+                        <p>Enterprise-grade security and data protection</p>
+                    </div>
+                    <div class="vokzo-feature">
+                        <h4>📱 Multi-Service</h4>
+                        <p>Complete service ecosystem in one app</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Author Section -->
+        <section>
+            <div class="section-header">
+                <div class="section-tag">Author</div>
+                <h2 class="section-title">Book on Artificial Intelligence</h2>
+            </div>
+            <div class="about-content">
+                <p style="text-align: center; font-size: 1.3rem;">
+                    📖 <span class="highlight">Currently writing a comprehensive book on Artificial Intelligence</span>
+                </p>
+                <p style="text-align: center;">
+                    Focused on practical AI understanding and real-world use cases, this book aims to bridge 
+                    the gap between theoretical AI concepts and their practical applications in business and technology. 
+                    Perfect for entrepreneurs, developers, and anyone looking to understand AI's impact on our future.
+                </p>
+            </div>
+        </section>
+
+        <!-- Vision -->
+        <section id="vision">
+            <div class="section-header">
+                <div class="section-tag">Mission</div>
+                <h2 class="section-title">Vision & Mission</h2>
+            </div>
+            <div class="vision-content">
+                <div class="vision-quote">
+                    "To build AI-first digital products that are practical, ethical, and scalable — 
+                    empowering users, startups, and communities through smart technology."
+                </div>
+                <p style="color: #b0b0b0; font-size: 1.15rem; line-height: 1.9;">
+                    I believe in creating technology that serves humanity, not the other way around. 
+                    Every product I build is designed with ethics, accessibility, and real-world impact in mind. 
+                    My goal is to democratize access to AI-powered solutions and help businesses and individuals 
+                    leverage technology for growth and innovation.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="section-header">
+                <div class="section-tag">Let's Connect</div>
+                <h2 class="section-title">Get in Touch</h2>
+            </div>
+            <div class="contact-wrapper">
+                <p style="font-size: 1.2rem; color: #a0a0a0; margin-bottom: 2rem;">
+                    Interested in collaboration, investment, or partnership?<br>
+                    Let's discuss how we can work together!
+                </p>
+                <a href="mailto:memonaynul2403@gmail.com" class="contact-email">memonaynul2403@gmail.com</a>
+                <div class="social-links">
+                    <a href="https://linkedin.com" target="_blank" class="social-link" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" class="social-link" title="GitHub">💻</a>
+                    <a href="mailto:memonaynul2403@gmail.com" class="social-link" title="Email">📧</a>
+                    <a href="https://twitter.com" target="_blank" class="social-link" title="Twitter">🐦</a>
+                </div>
+                <p style="margin-top: 2rem; color: #a0a0a0;">🚀 Building the Future, One Product at a Time</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 <span class="footer-highlight">Aynul Memon</span> | Founder & Product Builder</p>
+            <p style="margin-top: 0.5rem;">Building AI-first solutions for a better tomorrow ✨</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+                VOKZO - One App, All On-Demand Services
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 3D Canvas Background
+        const canvas = document.getElementById('canvas3d');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.z = Math.random() * 1000;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.vz = (Math.random() - 0.5) * 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.z += this.vz;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                if (this.z < 0 || this.z > 1000) this.vz *= -1;
+            }
+
+            draw() {
+                const scale = 1000 / (1000 + this.z);
+                const x2d = (this.x - canvas.width / 2) * scale + canvas.width / 2;
+                const y2d = (this.y - canvas.height / 2) * scale + canvas.height / 2;
+                const size = 2 * scale;
+
+                ctx.beginPath();
+                ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(16, 185, 129, ${1 - this.z / 1000})`;
+                ctx.fill();
+            }
+        }
+
+        const particles = [];
+        for (let i = 0; i < 100; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.2 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // 3D Card Effect
+        const founderCard = document.querySelector('.founder-card');
+        if (founderCard) {
+            founderCard.addEventListener('mousemove', (e) => {
+                const rect = founderCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                founderCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(50px)`;
+            });
+
+            founderCard.addEventListener('mouseleave', () => {
+                founderCard.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .cert-card, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px) scale(0.9)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.23, 1, 0.32, 1)';
+            observer.observe(el);
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-content, .founder-card-container');
+            parallaxElements.forEach((el, i) => {
+                const speed = i === 0 ? 0.5 : -0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
